@@ -1,0 +1,39 @@
+{
+	"name": "ArticleIndex",
+	"version": "0.4",
+	"author": "Josef Martiňák",
+	"descriptionmsg": "articleindex-desc",
+	"type": "specialpage",
+	"MessagesDirs": {
+		"ArticleIndex": [
+			"i18n"
+		]
+	},
+	"AutoloadClasses": {
+		"ArticleIndexHooks": "ArticleIndexHooks.php"
+	},
+	"ResourceModules": {
+		"ext.ArticleIndex": {
+			"styles": [
+				"ext.ArticleIndex.css"
+			],
+			"scripts": [
+				"ext.ArticleIndex.js"
+			],
+			"messages": [
+				"articleindex-prev",
+				"articleindex-next",
+				"articleindex-index"
+			]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "",
+		"remoteExtPath": "ArticleIndex"
+	},
+	"Hooks": {
+		"ParserFirstCallInit": "ArticleIndexHooks::registerParserHook",
+		"BeforePageDisplay": "ArticleIndexHooks::showIndex"
+	},
+	"manifest_version": 1
+}
