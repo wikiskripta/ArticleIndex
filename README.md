@@ -4,6 +4,7 @@ Mediawiki extension.
 
 ## Description
 
+* Version 1.0
 * Extension displays index of words in an article.
 * Adding tag <aindex display="">indexed_word</aindex>.
     * _display_ is optional. Displays text in attribute instead of indexed word in the list bellow.
