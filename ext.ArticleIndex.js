@@ -2,12 +2,7 @@
  * Highlight words placed in tag 'aindex' (span class='articleIndexedWord')
  * Clicking the word highlights his occurrences and moves page to the first one
  * Navigation buttons on mouseover
- * @ingroup Extensions
- * @author Josef Martiňák
- * @license MIT
- * @file
  */
-
 
 $( document ).ready( function() {
 
@@ -40,7 +35,7 @@ $( document ).ready( function() {
 
 		// find first occurance of the word and jump into
 		$( 'html, body' ).animate( {
-			scrollTop: searchedWords.first().offset().top
+			scrollTop: searchedWords.first().offset().top - 64
 		}, delay );
 
 
@@ -81,13 +76,13 @@ $( document ).ready( function() {
 					if ( prevIndex < 0 ) {
 						// jump to end
 						$( 'html, body' ).animate( {
-							scrollTop: searchedWords.last().offset().top
+							scrollTop: searchedWords.last().offset().top - 64
 						}, delay );
 					}
 					else {
 						// jump to previous
 						$( 'html, body' ).animate( {
-							scrollTop: searchedWords.eq( prevIndex ).offset().top
+							scrollTop: searchedWords.eq( prevIndex ).offset().top - 64
 						}, delay );
 					}
 					removeNavigation();
@@ -114,13 +109,13 @@ $( document ).ready( function() {
 					if ( nextIndex == searchedWords.length ) {
 						// jump to start
 						$( 'html, body' ).animate( {
-							scrollTop: searchedWords.first().offset().top
+							scrollTop: searchedWords.first().offset().top - 64
 						}, delay );
 					}
 					else {
 						// jump to next
 						$( 'html, body' ).animate( {
-							scrollTop: searchedWords.eq( nextIndex ).offset().top
+							scrollTop: searchedWords.eq( nextIndex ).offset().top - 64
 						}, delay );
 					}
 					removeNavigation();
@@ -134,7 +129,7 @@ $( document ).ready( function() {
 	  			// jump to the index
 				removeNavigation();
 				$( 'html, body' ).animate( {
-					scrollTop: $( 'a.articleIndexLink' ).first().offset().top
+					scrollTop: $( 'a.articleIndexLink' ).first().offset().top - 84
 				}, delay );
 			} );
 		} );
