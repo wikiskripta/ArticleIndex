@@ -16,8 +16,8 @@ class ArticleIndexHooks {
 	 * @return Boolean: true
 	 */
 	public static function registerParserHook( &$parser ) {
-		$parser->setHook( 'aindex', array( 'ArticleIndexHooks', 'aindexRender' ) );
-		$parser->setHook( 'articleindex', array( 'ArticleIndexHooks', 'articleindexRender' ) );
+		$parser->setHook( 'aindex', 'ArticleIndexHooks::aindexRender' );
+		$parser->setHook( 'articleindex', 'ArticleIndexHooks::articleindexRender' );
 		return true;
 	}
 
@@ -36,8 +36,7 @@ class ArticleIndexHooks {
 		else {
 			$display = htmlspecialchars( $args['display'], ENT_QUOTES );
 		}
-		return "<span id='aiw_" . $display . "' class='articleIndexedWord'>" . htmlspecialchars( $input, ENT_QUOTES ) . "</span>";
-		//return "<span class='articleIndexedWord'>" . htmlspecialchars( $input ) . "</span>";
+		return '<span id="aiw_' . $display . '" class="articleIndexedWord">' . htmlspecialchars( $input, ENT_QUOTES ) . '</span>';
 	}
 
 
@@ -49,7 +48,7 @@ class ArticleIndexHooks {
 	 * @return String: HTML
 	 */
 	public static function articleindexRender( $input, $args, $parser ) {
-		return "<div class='articleindex'></div>";
+		return '<div class="articleindex"></div>';
 	}
 
 
@@ -59,13 +58,12 @@ class ArticleIndexHooks {
 	 * @param object $skin: instance of Skin, unused
 	 */
 	public static function showIndex( &$out, &$skin ) {
-
-		if ( $out->isArticle() && preg_match( "/class='articleIndexedWord'/", $out->mBodytext ) ) {
+		if ( $out->isArticle() && preg_match( "/class=\"articleIndexedWord\"/", $out->mBodytext ) ) {
+			
 			$out->addModules( 'ext.ArticleIndex' );
-
+			
 			// get tagged words
-			//$pattern = "/<span class='articleIndexedWord'>([^<]*)<\/span>/";
-			$pattern = "/<span id='aiw_([^']*)' class='articleIndexedWord'>([^<]*)<\/span>/";
+			$pattern = "/<span id=\"aiw_([^\"]*)\" class=\"articleIndexedWord\">([^<]*)<\/span>/";
 			preg_match_all( $pattern, $out->mBodytext, $matches, PREG_SET_ORDER );
 			$words = array();
 
@@ -91,7 +89,7 @@ class ArticleIndexHooks {
 				$index .= "<a class='articleIndexLink'>$w</a><br/>";
 				$prev_first_letter = mb_substr( $w, 0, 1, 'UTF-8' );
 			}
-			$out->mBodytext = preg_replace( "/<div class='articleindex'><\/div>/", $index, $out->mBodytext );
+			$out->mBodytext = preg_replace( "/<div class=\"articleindex\"><\/div>/", $index, $out->mBodytext );
 		}
 		return true;
 	}

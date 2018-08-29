@@ -2,8 +2,14 @@
 	"name": "ArticleIndex",
 	"version": "1.0",
 	"author": "Josef Martiňák",
+	"url": "https://bitbucket.org/wikiskripta/articleindex",
 	"descriptionmsg": "articleindex-desc",
-	"type": "specialpage",
+	"license-name": "MIT",
+	"type": "parserhook",
+	"status": "stable",
+	"requires": {
+		"MediaWiki": ">= 1.29.0"
+	},
 	"MessagesDirs": {
 		"ArticleIndex": [
 			"i18n"
@@ -35,5 +41,5 @@
 		"ParserFirstCallInit": "ArticleIndexHooks::registerParserHook",
 		"BeforePageDisplay": "ArticleIndexHooks::showIndex"
 	},
-	"manifest_version": 1
+	"manifest_version": 2
 }

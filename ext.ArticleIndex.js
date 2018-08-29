@@ -4,7 +4,7 @@
  * Navigation buttons on mouseover
  */
 
-$( document ).ready( function() {
+( function ( mw, $ ) {
 
 	// delay for animations
 	var delay = 500;
@@ -17,7 +17,7 @@ $( document ).ready( function() {
 
 		// back to default state
 		$( 'span.articleIndexedWord' ).attr( 'style', '' );	
-		$( 'span.articleIndexedWord' ).unbind( 'mouseenter' );
+		$( 'span.articleIndexedWord' ).off( 'mouseenter' );
 		removeNavigation();
 
 
@@ -148,5 +148,4 @@ $( document ).ready( function() {
 		$( 'span.articleIndexNavIndex' ).remove();
 	}
 
-
-} );
+}( mediaWiki, jQuery ) );
