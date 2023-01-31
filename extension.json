@@ -8,7 +8,7 @@
 	"type": "parserhook",
 	"status": "stable",
 	"requires": {
-		"MediaWiki": ">= 1.29.0"
+		"MediaWiki": ">= 1.39.0"
 	},
 	"MessagesDirs": {
 		"ArticleIndex": [
